@@ -43,7 +43,7 @@ Currently i have only 4 students with student ids as 1,2,3,b102,c103
 
 ## Sample questions
 1. find address of student 1
-2. find add details of student 3
+2. find all details of student 3
 3. find marks of student 1
 
 
