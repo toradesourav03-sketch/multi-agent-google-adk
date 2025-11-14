@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  agent1:
+    build: .
+    command: adk web --port 8000 --host 0.0.0.0
+    ports:
+      - "8000:8000"
+    networks:
+      - agent-network
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - PYTHONPATH=/app
+
+  student_address:
+    build: .
+    command: uvicorn student_address.agent:app --host 0.0.0.0 --port 7001
+    networks:
+      - agent-network
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - PYTHONPATH=/app
+
+  student_marks:
+    build: .
+    command: uvicorn student_marks.agent:app --host 0.0.0.0 --port 7001
+    networks:
+      - agent-network
+    environment:
+      - GOOGLE_API_KEY=${GOOGLE_API_KEY}
+      - PYTHONPATH=/app
+
+networks:
+  agent-network:
+    driver: bridge
