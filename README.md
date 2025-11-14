@@ -54,3 +54,8 @@ Currently i have only 4 students with student ids as 1,2,3,b102,c103
 - A2A protocol communication
 - Docker containerization
 - Remote Agents
+
+
+## Screenshots
+
+![Sample Output](screenshot.png)
